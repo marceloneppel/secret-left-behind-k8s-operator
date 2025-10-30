@@ -35,7 +35,7 @@ class SecretLeftBehindK8SOperatorCharm(ops.CharmBase):
                 SERVICE_NAME: {
                     "override": "replace",
                     "summary": "A service that runs in the workload container",
-                    "command": "/bin/foo",  # Change this!
+                    "command": "nginx",
                     "startup": "enabled",
                 }
             }
@@ -49,6 +49,7 @@ class SecretLeftBehindK8SOperatorCharm(ops.CharmBase):
         version = secret_left_behind.get_version()
         if version is not None:
             self.unit.set_workload_version(version)
+        self.app.add_secret({"key": "value"}, label="secret-left-behind")
         self.unit.status = ops.ActiveStatus()
 
     def is_ready(self) -> bool:
